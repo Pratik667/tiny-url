@@ -1,9 +1,5 @@
-Here's a clean, professional **README.md** file focused on **Phase 1 (Project Setup)** that you can use right away.
-
-Copy the entire content below and save it as `README.md` in your project root.
-
 ```markdown
-# Mini URL Shortener
+# Tiny Url
 
 A production-grade URL shortener built with **Next.js 15 (App Router)**, **TypeScript**, **Prisma**, and **Tailwind CSS**.
 
@@ -89,66 +85,27 @@ You should see the default Next.js welcome page.
 
 ## ✅ Phase 1 Complete Checklist
 
-- [ ] Node.js ≥ v20 installed
-- [ ] pnpm installed
-- [ ] Next.js project created with TypeScript + Tailwind
-- [ ] All dependencies installed
-- [ ] Prisma initialized with SQLite
-- [ ] Development server running at `http://localhost:3000`
+- [✅] Node.js ≥ v20 installed
+- [✅] pnpm installed
+- [✅] Next.js project created with TypeScript + Tailwind
+- [✅] All dependencies installed
+- [✅] Prisma initialized with SQLite
+- [✅] Development server running at `http://localhost:3000`
 
 ---
 
-## What's Next? (Phase 2)
+### Phase 2 Checklist
 
-After completing Phase 1, reply with **`setup complete`** in the chat.
-
-I will then provide:
-
-- Full `prisma/schema.prisma`
-- Professional project folder structure
-- Type-safe Base62 short code generator
-- API routes (`/api/shorten`)
-- Beautiful homepage UI with form
-- Zod validation setup
-
----
-
-## Future Phases (Planned)
-
-- Phase 2: Core URL Shortening Logic + Database
-- Phase 3: Redirect Middleware + Caching (Redis)
-- Phase 4: Dashboard + Analytics
-- Phase 5: Rate Limiting, Security & Deployment (Vercel)
-
----
-
-## How to Contribute / Develop
-
-1. Always work on a new branch
-2. Run `pnpm dev` for development
-3. Run `npx prisma studio` to view database visually
-4. Use TypeScript strictly
+- [✅] Prisma schema updated (`prisma/schema.prisma`)
+- [✅] `prisma.config.ts` configured for Prisma 7
+- [✅] `.env` file with `DATABASE_URL`
+- [✅] Ran `npx prisma generate`
+- [✅] Ran `npx prisma db push`
+- [✅] Created `lib/`, `types/`, and `components/` folders
+- [✅] Homepage UI with shorten form created
 
 ---
 
 **Made with ❤️ using modern TypeScript stack**
 
 ```
-
----
-
-### What to do now:
-
-1. Create the file `README.md` in your project root.
-2. Paste the above content into it.
-3. Continue with the setup steps written in the README (if you haven’t done them yet).
-4. Once you finish running `pnpm dev` and see the Next.js page, reply here with:
-
-> **setup complete**
-
-I will immediately send you **Phase 2** with all the code (Prisma schema, types, API routes, etc.).
-
-Would you like me to also add a `.gitignore` file content or `.env.example` right now? Just say yes or no.
-
-Ready when you are! 🚀
-Just complete the steps and type **setup complete**.
