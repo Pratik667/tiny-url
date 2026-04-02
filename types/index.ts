@@ -14,7 +14,13 @@ export interface Link {
   }
   
   export interface ShortenResponse {
+    success: boolean;
     shortUrl: string;
     slug: string;
     originalUrl: string;
+    message?: string;
+  }
+  
+  export interface ApiError {
+    error: string;
   }

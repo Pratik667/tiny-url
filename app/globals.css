@@ -24,3 +24,22 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.url-text-input{
+  color: var(--background);
+}
+
+.copy-button{
+  border-color: #171717;
+  color: #171717;
+  background-color: #ffffff;
+  &:hover{
+    background-color: #f0f0f0;
+  }
+  &:active{
+    background-color: #e0e0e0;
+  }
+  &:focus{
+    outline: none;
+  }
+}

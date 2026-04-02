@@ -1,7 +1,6 @@
-```markdown
 # Tiny Url
 
-A production-grade URL shortener built with **Next.js 15 (App Router)**, **TypeScript**, **Prisma**, and **Tailwind CSS**.
+A production-grade URL shortener built with **Next.js 16 (App Router)**, **TypeScript**, **Prisma**, and **Tailwind CSS**.
 
 ---
 
@@ -11,7 +10,7 @@ This is a fast, scalable, and maintainable URL shortening service.
 Expected traffic: ~10 requests/second.
 
 **Tech Stack:**
-- **Frontend & Backend**: Next.js 15 (App Router) + TypeScript
+- **Frontend & Backend**: Next.js 16 (App Router) + TypeScript
 - **Database**: Prisma + SQLite (easy to switch to PostgreSQL later)
 - **Styling**: Tailwind CSS
 - **Validation**: Zod
@@ -97,7 +96,7 @@ You should see the default Next.js welcome page.
 ### Phase 2 Checklist
 
 - [✅] Prisma schema updated (`prisma/schema.prisma`)
-- [✅] `prisma.config.ts` configured for Prisma 7
+- [✅] Prisma configured for Prisma 6 (use `.env` + `prisma/schema.prisma`; no `prisma.config.ts`)
 - [✅] `.env` file with `DATABASE_URL`
 - [✅] Ran `npx prisma generate`
 - [✅] Ran `npx prisma db push`
@@ -106,6 +105,13 @@ You should see the default Next.js welcome page.
 
 ---
 
-**Made with ❤️ using modern TypeScript stack**
+## Made With Modern TypeScript
+Made with love using a modern TypeScript stack.
 
-```
+## Troubleshooting
+### "Unexpected token '<', ... is not valid JSON"
+This almost always means `/api/shorten` crashed and Next returned an HTML error page (not JSON). Check your server/terminal output for the real exception (usually a Prisma/database issue).
+
+### Prisma native/binary errors on Windows
+If you see errors related to `better-sqlite3` bindings, switch to the classic Prisma 6 setup (this repo) and re-run:
+`npx prisma generate` and restart the dev server.

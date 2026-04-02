@@ -5,7 +5,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  // url line is removed — moved to prisma.config.ts
+  url      = env("DATABASE_URL")
 }
 
 model Link {

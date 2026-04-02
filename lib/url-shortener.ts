@@ -9,10 +9,13 @@ export function generateSlug(length: number = 7): string {
   return slug;
 }
 
-// Simple collision-resistant slug generator (we'll improve with DB check later)
-export function isValidUrl(url: string): boolean {
+export function isValidUrl(urlString: string): boolean {
   try {
-    new URL(url.startsWith("http") ? url : `https://${url}`);
+    let url = urlString;
+    if (!url.startsWith('http://') && !url.startsWith('https://')) {
+      url = 'https://' + url;
+    }
+    new URL(url);
     return true;
   } catch {
     return false;
