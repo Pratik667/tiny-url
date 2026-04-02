@@ -1,5 +1,6 @@
 // app/api/shorten/route.ts
 import { NextRequest, NextResponse } from 'next/server';
+import { PrismaClientKnownRequestError } from '@prisma/client';
 import { z } from 'zod';
 import { generateSlug, isValidUrl } from '@/lib/url-shortener';
 import prisma from '@/lib/prisma';
@@ -17,30 +18,28 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Please enter a valid URL" }, { status: 400 });
     }
 
-    // Generate slug
-    let slug = generateSlug(7);
+    const originalUrl = url.startsWith('http') ? url : `https://${url}`;
 
-    // Check for collision (rare but possible)
-    let existing = await prisma.link.findUnique({ where: { slug } });
-    let attempts = 0;
-
-    while (existing && attempts < 5) {
-      slug = generateSlug(7);
-      existing = await prisma.link.findUnique({ where: { slug } });
-      attempts++;
+    // Create directly; on rare slug collision (P2002), retry — fewer round trips than findUnique + create
+    let newLink = null;
+    for (let attempt = 0; attempt < 8; attempt++) {
+      const slug = generateSlug(7);
+      try {
+        newLink = await prisma.link.create({
+          data: { slug, originalUrl },
+        });
+        break;
+      } catch (e) {
+        if (e instanceof PrismaClientKnownRequestError && e.code === 'P2002') {
+          continue;
+        }
+        throw e;
+      }
     }
 
-    if (existing) {
+    if (!newLink) {
       return NextResponse.json({ error: "Please try again" }, { status: 500 });
     }
-
-    // Save to database
-    const newLink = await prisma.link.create({
-      data: {
-        slug,
-        originalUrl: url.startsWith('http') ? url : `https://${url}`,
-      },
-    });
 
     const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
     const shortUrl = `${baseUrl}/${newLink.slug}`;

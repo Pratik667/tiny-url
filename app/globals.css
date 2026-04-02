@@ -43,3 +43,7 @@ body {
     outline: none;
   }
 }
+
+main{
+  background: linear-gradient(135deg, #001a33, #002342, #003366);
+}
